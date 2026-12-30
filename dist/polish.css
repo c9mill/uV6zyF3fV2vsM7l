@@ -244,9 +244,6 @@ html[data-theme][data-page-palette] body :is(.document-link,.resource-tile) :is(
 html[data-theme][data-page-palette] body .library-page .library-sections>button[aria-selected="true"]{background:#89D99A!important;color:#142219!important;-webkit-text-fill-color:#142219!important;text-shadow:none!important}
 /* Expandable library categories share the page background in either theme. */
 html[data-theme][data-page-palette] body .library-page .testimonial{background:transparent!important;box-shadow:none!important}
-/* Library headings: uppercase with soft white glow modeled on the glowing tab pill. */
-html[data-theme][data-page-palette] body .library-page :is(h1,h2,h3,h4,.testimonial__heading){text-transform:uppercase!important;letter-spacing:.01em}
-html[data-theme][data-page-palette] body .library-page :is(h1,h2){letter-spacing:-.015em}
-html[data-theme="dark"][data-page-palette] body .library-page :is(h1,h2,h3,h4,.testimonial__heading){color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;text-shadow:0 0 10px rgba(255,255,255,.58),0 0 24px rgba(255,255,255,.34),0 0 42px rgba(255,255,255,.18)!important}
-html[data-theme="light"][data-page-palette] body .library-page :is(h1,h2,h3,h4,.testimonial__heading){text-shadow:0 0 12px rgba(255,255,255,.95),0 0 26px rgba(255,255,255,.72)!important}
+/* Library tab pills: uppercase text, larger on desktop and unchanged on mobile. */
+html[data-theme][data-page-palette] body .library-page>.library-sections>button{text-transform:uppercase!important}
 @media(min-width:721px){html[data-theme][data-page-palette] body .library-page>.library-sections{gap:10px 14px!important}html[data-theme][data-page-palette] body .library-page>.library-sections>button{min-height:52px!important;padding:12px 22px!important;font-size:1.06rem!important;font-weight:600!important}}
