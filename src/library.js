@@ -15,7 +15,45 @@
     tablist.dataset.glowReady = 'true';
   }
 
-  function activate(index, focus) {
+  const tabAliases = {
+    'library-about': 'library-about',
+    'about': 'library-about',
+    'про-бібліотеку': 'library-about',
+    'library-news': 'library-news',
+    'news': 'library-news',
+    'бібліотека-інформує': 'library-news',
+    'library-exhibition': 'library-exhibition',
+    'exhibition': 'library-exhibition',
+    'віртуальна-виставка': 'library-exhibition',
+    'library-new-books': 'library-new-books',
+    'new-books': 'library-new-books',
+    'arrivals': 'library-new-books',
+    'нові-надходження': 'library-new-books',
+    'library-periodicals': 'library-periodicals',
+    'periodicals': 'library-periodicals',
+    'періодичні-видання': 'library-periodicals',
+    'періодичне-видання': 'library-periodicals',
+    'library-rules': 'library-rules',
+    'rules': 'library-rules',
+    'нормативна-база': 'library-rules',
+    'library-events': 'library-events',
+    'events': 'library-events',
+    'заходи': 'library-events',
+    'library-self-education': 'library-self-education',
+    'self-education': 'library-self-education',
+    'самоосвіта': 'library-self-education'
+  };
+
+  function resolveTabTarget(rawValue) {
+    if (!rawValue) return '';
+    let value = String(rawValue).replace(/^#/, '').trim();
+    try { value = decodeURIComponent(value); } catch {}
+    value = value.trim().toLowerCase();
+    return tabAliases[value] || value;
+  }
+
+  function activate(index, focus, updateHash) {
+    if (index < 0 || index >= tabs.length) return;
     tabs.forEach((tab, i) => {
       const active = i === index;
       tab.setAttribute('aria-selected', String(active));
@@ -23,6 +61,12 @@
       if (panels[i]) panels[i].hidden = !active;
     });
     moveTabHighlight(tabs[index]);
+    if (updateHash && tabs[index]?.dataset.libraryTab) {
+      const nextHash = '#' + tabs[index].dataset.libraryTab;
+      if (window.location.hash !== nextHash) {
+        try { history.replaceState(null, '', nextHash); } catch {}
+      }
+    }
     if (focus && tabs[index]) tabs[index].focus();
     requestAnimationFrame(() => {
       updateScrollDrivenItems();
@@ -30,8 +74,18 @@
     });
   }
 
+  function openTabFromUrl() {
+    const queryTab = new URLSearchParams(window.location.search).get('tab');
+    const targetId = resolveTabTarget(queryTab || window.location.hash);
+    if (!targetId) return false;
+    const idx = tabs.findIndex(t => t.dataset.libraryTab === targetId);
+    if (idx < 0) return false;
+    activate(idx, false, false);
+    return true;
+  }
+
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activate(index, false));
+    tab.addEventListener('click', () => activate(index, false, true));
     tab.addEventListener('keydown', event => {
       let next = index;
       if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
@@ -40,7 +94,7 @@
       else if (event.key === 'End') next = tabs.length - 1;
       else return;
       event.preventDefault();
-      activate(next, true);
+      activate(next, true, true);
     });
   });
 
@@ -48,10 +102,12 @@
     btn.addEventListener('click', () => {
       const targetId = btn.dataset.libraryOpenTab;
       const idx = tabs.findIndex(t => t.dataset.libraryTab === targetId);
-      if (idx >= 0) activate(idx, btn.tagName !== 'A');
+      if (idx >= 0) activate(idx, btn.tagName !== 'A', true);
     });
   });
 
+  openTabFromUrl();
+  window.addEventListener('hashchange', openTabFromUrl);
   moveTabHighlight(tabs.find(tab => tab.getAttribute('aria-selected') === 'true'));
   window.addEventListener('resize', () => {
     moveTabHighlight(tabs.find(tab => tab.getAttribute('aria-selected') === 'true'));
