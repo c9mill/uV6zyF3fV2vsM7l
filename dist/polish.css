@@ -249,3 +249,4 @@ html[data-theme][data-page-palette] body .library-page :is(h1,h2,h3,h4,.testimon
 html[data-theme][data-page-palette] body .library-page :is(h1,h2){letter-spacing:-.015em}
 html[data-theme="dark"][data-page-palette] body .library-page :is(h1,h2,h3,h4,.testimonial__heading){color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;text-shadow:0 0 10px rgba(255,255,255,.58),0 0 24px rgba(255,255,255,.34),0 0 42px rgba(255,255,255,.18)!important}
 html[data-theme="light"][data-page-palette] body .library-page :is(h1,h2,h3,h4,.testimonial__heading){text-shadow:0 0 12px rgba(255,255,255,.95),0 0 26px rgba(255,255,255,.72)!important}
+@media(min-width:721px){html[data-theme][data-page-palette] body .library-page>.library-sections{gap:10px 14px!important}html[data-theme][data-page-palette] body .library-page>.library-sections>button{min-height:52px!important;padding:12px 22px!important;font-size:1.06rem!important;font-weight:600!important}}
